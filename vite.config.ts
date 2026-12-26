@@ -28,10 +28,12 @@ export default defineConfig(() => {
         },
       },
     ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
+    // Pre-bundle React at boot. Limit scanning to index.html so the standalone
+    // game in public/ (which resolves Three.js through an import map in the
+    // browser) is not treated as a Vite dependency entry.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      entries: ['index.html'],
+      include: ['react', 'react-dom', 'react-dom/client'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],
